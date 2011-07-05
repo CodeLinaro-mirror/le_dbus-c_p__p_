@@ -176,26 +176,32 @@ void Dispatcher::dispatch_pending()
 {
 	_mutex_p.lock();
 
-	// SEEME: dbus-glib is dispatching only one message at a time to not starve the loop/other things...
-
-	while (_pending_queue.size() > 0)
+	// Make sure to return after some time. In particular, we do not
+	// want to call do_dispatch twice if an item is pushed back into the
+	// queue.
+	for (int i = _pending_queue.size(); i > 0; i--)
 	{
-		Connection::PrivatePList::iterator i, j;
-		
-		i = _pending_queue.begin();
+		Connection::Private* x;
 
-		while (i != _pending_queue.end())
-		{
-			j = i; 
-			
-			++j;
+		// This should never happen, but just in case someone else
+		// removed items from the queue.
+		if (_pending_queue.size() == 0)
+			break; // Mutex is released after the for loop.
 
-			if ((*i)->do_dispatch())
-				_pending_queue.erase(i);
+		x = _pending_queue.front();
+		_pending_queue.pop_front();
 
-			i = j;
+		_mutex_p.unlock();
+
+		if (!x->do_dispatch()) {
+			_mutex_p.lock();
+			_pending_queue.push_back(x);
+			_mutex_p.unlock();
 		}
+
+		_mutex_p.lock();
 	}
+
 	_mutex_p.unlock();
 }
 
