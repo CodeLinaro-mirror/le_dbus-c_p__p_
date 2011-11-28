@@ -94,7 +94,7 @@ void TestApp::testHandler(const void *data, void *buffer, unsigned int nbyte)
   char *str = (char *) buffer;
   cout << "buffer1: " << str << ", size: " << nbyte << endl;
 
-  cout << "run it!" << endl;
+  cout << "+run it!" << endl;
   if (string(str) == "test1")
   {
     g_testComIntro->test1();
@@ -103,4 +103,5 @@ void TestApp::testHandler(const void *data, void *buffer, unsigned int nbyte)
   {
     g_testComIntro->testByte(4);
   }
+  cout << "-run it!" << endl;
 }

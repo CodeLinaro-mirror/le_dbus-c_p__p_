@@ -144,8 +144,12 @@ void BusDispatcher::del_pipe(Pipe *pipe)
 
 void BusDispatcher::do_iteration()
 {
-  dispatch_pending();
-  dispatch();
+	dispatch_pending();
+	// Only check for events, if there is nothing in the queue.
+	// TODO: It would be better to just prevent the poll from sleeping
+	//       in this case.
+	if (!has_something_to_dispatch())
+		dispatch();
 }
 
 Timeout *BusDispatcher::add_timeout(Timeout::Internal *ti)
