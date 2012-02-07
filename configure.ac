@@ -57,6 +57,18 @@ AC_CHECK_FUNCS(clock_gettime, [], [
 ])
 AC_SUBST(RT_LIBS)
 
+AC_CHECK_LIB(dbus-1, dbus_watch_get_unix_fd, [
+  AC_DEFINE([HAVE_DBUS_WATCH_GET_UNIX_FD, 1], [], [Check for dbus_watch_get_unix_fd])
+])
+
+AC_CHECK_LIB(dbus-1, dbus_watch_get_fd, [
+  AC_DEFINE([HAVE_DBUS_WATCH_GET_FD, 1], [], [Check for dbus_watch_get_fd])
+])
+
+AC_CHECK_LIB(dbus-1, dbus_watch_get_socket, [
+  AC_DEFINE([HAVE_DBUS_WATCH_GET_socket, 1], [], [Check for dbus_watch_get_socket])
+])
+
 # Check for programs
 
 AC_LANG_CPLUSPLUS
