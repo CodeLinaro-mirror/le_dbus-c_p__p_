@@ -76,6 +76,8 @@ int Watch::descriptor() const
   return dbus_watch_get_fd((DBusWatch *)_int);
 #elif HAVE_DBUS_WATCH_GET_SOCKET
   return dbus_watch_get_socket((DBusWatch *)_int);
+#else
+#error "No implementation available"
 #endif
 }
 
