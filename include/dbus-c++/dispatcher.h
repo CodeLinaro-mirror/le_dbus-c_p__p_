@@ -227,15 +227,9 @@ protected:
 };
 
 typedef Mutex *(*MutexNewFn)();
-typedef void (*MutexUnlockFn)(Mutex *mx);
-
-#ifndef DBUS_HAS_RECURSIVE_MUTEX
-typedef bool (*MutexFreeFn)(Mutex *mx);
-typedef bool (*MutexLockFn)(Mutex *mx);
-#else
 typedef void (*MutexFreeFn)(Mutex *mx);
 typedef void (*MutexLockFn)(Mutex *mx);
-#endif//DBUS_HAS_RECURSIVE_MUTEX
+typedef void (*MutexUnlockFn)(Mutex *mx);
 
 typedef CondVar *(*CondVarNewFn)();
 typedef void (*CondVarFreeFn)(CondVar *cv);
